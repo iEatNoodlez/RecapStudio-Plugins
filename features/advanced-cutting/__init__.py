@@ -3,8 +3,8 @@ by chapters (so many in each) or by length (so many hours), each starting where 
 subtitles and YouTube chapter list. Nothing is encoded again: the pieces are copied out of the video as they are
 (ffmpeg's stream copy), so even a 25-hour video is cut in a few minutes. The whole video stays as it is.
 
-- When: the Video tab's Cut the video… (choose how, then Cut), or each time a project's video is made, when its
-  Project settings say so (advanced-cutting.auto).
+- When: the Video stage's Cut the video… (choose how, then Cut), or each time a project's video is made, when its
+  panel says so (advanced-cutting.auto).
 - Where: the project's output folder (in Pieces), or a folder of yours (in a folder named after the project, if you
   like). A cut made again replaces the pieces it made there before.
 - Finding the cuts: ffmpeg lists the video's packets (the size of each frame and each bit of sound, and which frames
@@ -623,7 +623,7 @@ def queue_cut(pid: str) -> None:
 
 
 def after_job(job: dict) -> None:
-    """When a project's video is made: cut it, if its Project settings say so."""
+    """When a project's video is made: cut it, if its panel says so."""
     if job["status"] != "done" or "video" not in (job.get("steps") or []):
         return
     try:
@@ -732,7 +732,7 @@ def setup(plugin):
 
     @plugin.router.post("/cut/{pid}")
     def cut_it(pid: str, request: Request):
-        """Cut a project's video now, as Settings say (the Video tab's dialog saves its choices there first)."""
+        """Cut a project's video now, as Settings say (the Video stage's dialog saves its choices there first)."""
         _own_page(request)
         try:
             p = store.load(pid)

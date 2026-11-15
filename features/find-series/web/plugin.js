@@ -1,9 +1,9 @@
 // Find the series, a Recap Studio feature plugin (a page script only). New project gets a search box that asks every
 // source that can search (AniList from Recap Studio's plugin list, and any source plugin of your own); the series
-// picked names the project and suggests what kind of comic it is, and its characters can be ticked on the dialog's
-// Characters page and added with their pictures. A series picked from a source with chapters (a source plugin of
+// picked names the project and suggests what kind of comic it is, and its characters can be ticked in New project's
+// Characters section and added with their pictures. A series picked from a source with chapters (a source plugin of
 // yours for its site) gets them too, once the project is made, unless that's unticked; its characters can come from
-// AniList (or another source with characters) with Get characters from AniList. The Characters tab gets the same
+// AniList (or another source with characters) with Get characters from AniList. The Characters stage gets the same
 // characters for a project that already exists.
 (() => {
   const R = window.RecapStudio;
@@ -36,7 +36,7 @@
     if (f.run !== run) return;
     f.charSources = withCharacters(sources);
     if (!sources.length) {
-      f.status = "None of your sources can search: install AniList from Recap Studio's plugins (Settings → Plugins).";
+      f.status = "None of your sources can search: install AniList from Recap Studio's plugins (Settings → Manage plugins).";
       return draw();
     }
     f.results = [];
@@ -244,9 +244,9 @@
     return adding.length;
   }
 
-  // ---- New project: the search on its first page, the characters on its Characters page ----
+  // ---- New project: the search in its first section (The series), the characters in its Characters section ----
 
-  // (New project shows every section at once from 0.4.3, so each page has a slot of its own; before, one at a time)
+  // (New project shows every section at once from 0.5.0, so each page has a slot of its own; before, one at a time)
   let nf = finder(), holders = {}, state = null;
   const drawNew = () => {
     for (const [page, holder] of Object.entries(holders)) {  // (a section's slot is drawn before the section is shown)
@@ -255,13 +255,13 @@
           pick(nf, source, item, drawNew);
           state.setName(item.title);
           if (item.kind) state.setKind(item.kind);
-        }, { castHint: ": tick who to add under Its characters", chapters: true })
+        }, { castHint: ": tick who to add in the Characters section below", chapters: true })
         : castView(nf, drawNew, new Set(), "The character scan below still runs: it matches the characters it finds in "
           + "the chapters to these, and suggests names for the rest."));
     }
   };
 
-  // The sidebar's box searches: what's typed there is searched for as New project opens.
+  // The rail's name box searches, in apps that show it (before 0.5.0): what's typed is searched for as New project opens.
   R.setNewProjectBox({ placeholder: "Search term", button: "Search",
     title: "Search for the series to make a project of (Find the series)" });
   R.on("new-project-open", ({ name, series }) => { nf = finder(name); nf.want = series && series.url ? series : null; });
@@ -321,7 +321,7 @@
     if (open && open.id === pid) R.reload();  // (its job shows, with its progress)
   }
 
-  // ---- the Characters tab: the same for a project that already exists ----
+  // ---- the Characters stage: the same for a project that already exists ----
 
   const dlg = el("dialog", { class: "wide-dialog" });
   document.body.append(dlg);

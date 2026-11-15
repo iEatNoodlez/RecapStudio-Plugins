@@ -5,20 +5,20 @@
    "id": "advanced-cutting",
    "kind": "feature",
    "name": "Advanced Cutting",
-   "version": "1.1.0",
+   "version": "1.1.1",
    "api": 1,
-   "file": "dist/advanced-cutting-1.1.0.zip",
-   "sha256": "0ee2245918fa6cd97a8c89536f2503cf8da6b744e0dc3cfee3654dde37455c6b",
+   "file": "dist/advanced-cutting-1.1.1.zip",
+   "sha256": "04865ced98a2973ae8ba9fb276e55efb9634e0fc5f45c9beacd337104645360f",
    "summary": "Cuts a finished video into pieces: by size (each under so many GB), by chapters (so many in each) or by length (so many hours), each starting where a chapter starts, with its own subtitles and YouTube chapter list. Nothing is encoded again. From the Video tab, or each time a project's video is made."
   },
   {
    "id": "autopilot",
    "kind": "feature",
    "name": "Autopilot",
-   "version": "1.1.0",
+   "version": "1.1.1",
    "api": 1,
-   "file": "dist/autopilot-1.1.0.zip",
-   "sha256": "8a8b795c6adc677322a2827f0cd49fc4b901fb969185824d50938e6112d86715",
+   "file": "dist/autopilot-1.1.1.zip",
+   "sha256": "e48aaa76174299cea833da81d8411e689b23d6a1394f8ccccd86132e48048dba",
    "summary": "Sit back: on the days and at the time you choose, it reads a chart of your own sources (Popular, Trending), takes the series still coming out, gets their newest chapters into projects and makes the recaps, one after another. With Post to YouTube connected, the videos go up by themselves."
   },
   {
@@ -45,10 +45,10 @@
    "id": "find-series",
    "kind": "feature",
    "name": "Find the series",
-   "version": "1.2.2",
+   "version": "1.2.3",
    "api": 1,
-   "file": "dist/find-series-1.2.2.zip",
-   "sha256": "bf68880272d5d9f78c56e24e5c16171bd10a84a6957c173312e8e957f7eae7a3",
+   "file": "dist/find-series-1.2.3.zip",
+   "sha256": "132253a13ee8c6ae09a19e815fa097a71d9b168c486ed0d8b28ac5e373c11294",
    "summary": "Search for a series instead of typing its name: names the project, suggests its kind and fills in its characters, with their pictures, from AniList or your other sources. A series picked from a source of yours with chapters gets them too, and its characters from AniList."
   },
   {
@@ -115,10 +115,10 @@
    "id": "trending",
    "kind": "feature",
    "name": "Trending finder",
-   "version": "1.1.2",
+   "version": "1.1.3",
    "api": 1,
-   "file": "dist/trending-1.1.2.zip",
-   "sha256": "71b9f516867374015f5277473c9b95db4d4f2f21ef8094679405aa4fae0f9588",
+   "file": "dist/trending-1.1.3.zip",
+   "sha256": "3e7f0850b59a1ae4e18901d05f002a43a85dea7e2c19710f265aa249ae7bcad7",
    "summary": "The series trending now on AniList and looked at most on MangaUpdates, by kind (manga, manhwa, manhua), genre and status, with the ones you have a project of marked. Make a project of one straight from the list, and its chapters are looked for in your own sources."
   },
   {

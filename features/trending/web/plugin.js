@@ -169,7 +169,7 @@
   // what Make a project does after, about the chapters
   function then() {
     if (settings.chapters === "off") return "Its chapters aren't looked for (Settings → Trending finder).";
-    if (!R.getChapters) return "Then add its chapters with Get chapters from a site or Import folder.";
+    if (!R.getChapters) return "Then add its chapters with Get chapters from a site or Import a folder…";
     if (searchers === 0) return "None of your sources can search for its chapters: add one in Settings → Sources, or import them.";
     return settings.chapters === "get"
       ? "Then it gets every chapter, when one of your sources has a series called that (else it shows what they found)."

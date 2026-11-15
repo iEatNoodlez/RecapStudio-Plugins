@@ -10,7 +10,7 @@
 
   R.addProjectSetting({ key: "advanced-cutting.auto", label: "Cut its video into pieces when it's made:",
     options: [["no", "No"], ["yes", "Yes, as set in Settings → Advanced Cutting"]],
-    hint: "Cut the video… in the Video tab cuts it when you like; this cuts it each time it's made." });
+    hint: "Cut the video… at the Video stage cuts it when you like; this cuts it each time it's made." });
 
   const size = (n) => (n >= 1e8 ? `${(n / 1e9).toFixed(2)} GB` : n >= 1e6 ? `${Math.round(n / 1e6)} MB`
     : `${Math.max(1, Math.round(n / 1e3))} KB`);
@@ -96,7 +96,7 @@
     const { how, where } = choices(st, save);
     const busy = working(st);
     box.replaceChildren(...[
-      el("span", { class: "hint" }, "Cuts a finished video into pieces: from the Video tab (Cut the video…), or each " +
+      el("span", { class: "hint" }, "Cuts a finished video into pieces: from the Video stage (Cut the video…), or each " +
         "time a project's video is made, when its own settings say so."),
       el("section", { class: "pk-card" }, el("h3", {}, "How to cut it"), ...how),
       el("section", { class: "pk-card" }, el("h3", {}, "Put the pieces in"), ...where),
@@ -114,7 +114,7 @@
     }
   }
 
-  // ---- the Video tab: Cut the video… ----
+  // ---- the Video stage: Cut the video… ----
 
   const dlg = el("dialog", { class: "wide-dialog ac-dialog" });
   const body = el("div", { class: "setup-body" }), actions = el("div", { class: "import-actions" });

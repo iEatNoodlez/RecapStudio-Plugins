@@ -14,7 +14,7 @@
   let st = null, view = "flight", form = null, timer = null, settingsBox = null, panel = null;
 
   const button = R.addButton("sidebar", "Autopilot", open, { title: "Sit back: a chart of your sources, the series still coming out, their newest chapters, recapped" });
-  // the home page's panel (apps from 0.4.3; an older app has the rail's button alone)
+  // the home page's panel (apps from 0.5.0; an older app has the rail's button alone)
   panel = R.addLibraryPanel ? R.addLibraryPanel("Autopilot", drawPanel) : null;
   const dlg = el("dialog", { class: "wide-dialog ap-dialog" });
   const body = el("div", { class: "setup-body" });
@@ -225,7 +225,7 @@
         : "Make the recap for everything in the project that isn't done yet."));
     const yt = st.youtube;
     const youtube = card("YouTube",
-      !yt.installed ? el("span", { class: "hint" }, "Install Post to YouTube (Settings → Plugins) and connect your channel, and the videos it makes can go up by themselves.")
+      !yt.installed ? el("span", { class: "hint" }, "Install Post to YouTube (Settings → Manage plugins) and connect your channel, and the videos it makes can go up by themselves.")
         : !yt.connected ? el("span", { class: "hint" }, "Post to YouTube is on but no channel is connected yet (Settings → YouTube).")
         : el("div", { class: "pk-row" },
           el("label", { class: "check" }, el("input", { type: "checkbox", checked: form.youtube, onchange: (e) => { form.youtube = e.target.checked; draw(); } }),
